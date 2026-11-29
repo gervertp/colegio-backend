@@ -1,0 +1,64 @@
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+!.env.sample
+application-local.properties
+application-local.yml
+application-local.yaml
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Logs y respaldos locales
+*.log
+/backups/
+/colegio-nuevo.sql
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Base de datos e instrucciones compartidas por WhatsApp
+*.sql
+/INSTALACION*
+/instalacion*
+/ACCESOS*
+/accesos*
+/entrega-whatsapp/
+/entrega-whatsapp.zip
