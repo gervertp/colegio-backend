@@ -79,6 +79,4 @@ mysqldump -h 127.0.0.1 -P 3306 -u colegio -p --default-character-set=utf8mb4 --s
 
 Ingresa la contraseña de conexión MySQL. `--result-file` guarda el archivo con la codificación de MySQL y permite usar el mismo comando en Windows y Linux.
 
-El archivo contiene estructura y datos. No exporta las cuentas internas de MySQL: la cuenta de conexión se prepara con el SQL completo de instalación entregado por separado; las cuentas de la aplicación sí están incluidas en la tabla `usuario`.
 
-Conserva el respaldo anterior y, tras comprobar el archivo nuevo, reemplaza `colegio.sql` para compartirlo con el equipo. El archivo está destinado a una base vacía y no incorpora instrucciones DROP TABLE. Cada computadora mantendrá su propia copia de los datos después de la importación.
