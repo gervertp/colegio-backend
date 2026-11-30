@@ -7,7 +7,7 @@ El [README del backend](README.md) describe la ejecución. La instalación compl
 | Mensaje o síntoma | Comprobación |
 | --- | --- |
 | `Communications link failure` o conexión rechazada | Iniciar MySQL y comprobar `DB_HOST`, `DB_PORT` y el puerto 3306 |
-| `Access denied for user` | Revisar usuario, contraseña y permisos; ejecutar `sql/preparar-mysql.sql` con una cuenta administradora si falta la preparación |
+| `Access denied for user` | Revisar usuario, contraseña y permisos; solicitar el SQL completo de instalación y ejecutarlo con una cuenta administradora sobre una base vacía si falta la preparación |
 | `Unknown database 'colegio'` | Crear la base con el script de preparación |
 | Error al importar `colegio.sql` por tablas existentes | Importar en una base vacía; no ejecutar el respaldo sobre tablas ya creadas |
 | Puerto 8080 ocupado | Detener la ejecución anterior del backend o configurar otro puerto y actualizar `apiUrl` en Angular |

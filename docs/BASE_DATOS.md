@@ -159,6 +159,6 @@ curso 1──* nota_curso *──1 alumno
 
 `colegio.sql`, entregado por WhatsApp y excluido del repositorio, contiene el esquema y los datos exportados de MySQL. Debe importarse en una base vacía antes del primer arranque. Los identificadores y hashes BCrypt se conservan; los nuevos registros utilizan AUTO_INCREMENT.
 
-El script `preparar-mysql.sql`, incluido en el mismo paquete, crea las bases locales y concede permisos al usuario del proyecto. Los archivos de PostgreSQL de `../backups/` son históricos y no se utilizan en la ejecución actual.
+El mismo archivo crea las bases locales, selecciona la base de la aplicación y concede permisos al usuario del proyecto. Se ejecuta con una cuenta administradora de MySQL. Los archivos de PostgreSQL de `../backups/` son históricos y no se utilizan en la ejecución actual.
 
 La configuración predeterminada usa `localhost:3306`, base `colegio`. Las instrucciones completas están en el [README del backend](../README.md).

@@ -45,7 +45,7 @@ set DB_NAME=colegio_test
 mvnw.cmd test
 ```
 
-El script `sql/preparar-mysql.sql` incluye la preparación de la base de pruebas. Si la instalación se hizo con una versión anterior del script, debe ejecutarse nuevamente para crear esa base y conceder los permisos.
+El SQL completo de instalación, entregado por separado, incluye la preparación de la base de pruebas. Si la instalación se hizo con una versión anterior del script, debe ejecutarse nuevamente para crear esa base y conceder los permisos.
 
 Los reportes se generan en `target/surefire-reports/`. Son resultados locales de compilación y no forman parte del código fuente.
 

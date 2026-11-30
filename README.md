@@ -14,9 +14,9 @@ La documentación técnica está en `docs/`: [arquitectura](docs/ARQUITECTURA.md
 
 ## Instalar y cargar los datos
 
-El frontend se distribuye en otro repositorio. El SQL y la guía de instalación con los accesos de la aplicación se entregan por WhatsApp, en el paquete `entrega-whatsapp.zip`.
+El frontend se distribuye en otro repositorio. El SQL único y la guía de instalación con los accesos de la aplicación se entregan por WhatsApp, en el paquete `entrega-whatsapp.zip`.
 
-Descomprime el paquete y sigue `INSTALACION.txt`. Allí se indica cómo ejecutar `preparar-mysql.sql`, importar `colegio.sql` en una base vacía e iniciar ambos proyectos. Los archivos SQL y las instrucciones privadas están excluidos de este repositorio.
+Descomprime el paquete y sigue `INSTALACION.txt`. Allí se indica cómo ejecutar el único archivo `colegio.sql` con una cuenta administradora de MySQL e iniciar ambos proyectos. El SQL crea las bases, el usuario de conexión, las tablas y los datos. La base de la aplicación debe estar vacía o no existir. El SQL y las instrucciones privadas están excluidos de este repositorio.
 
 ## Ejecutar
 
@@ -61,7 +61,7 @@ Con MySQL iniciado y una base destinada a pruebas:
 DB_NAME=colegio_test ./mvnw test
 ```
 
-El script `preparar-mysql.sql` entregado por separado crea `colegio_test` y concede permisos a `colegio`. Si utilizas otra cuenta, concede esos permisos con tu administrador MySQL. En Windows configura `DB_NAME` en el IDE o usa `set DB_NAME=colegio_test` en CMD y ejecuta `mvnw.cmd test`. Las pruebas requieren MySQL real y comprueban también las transacciones y los registros simultáneos de notas.
+El SQL completo de instalación entregado por separado crea `colegio_test` y concede permisos a `colegio`. Si utilizas otra cuenta, concede esos permisos con tu administrador MySQL. En Windows configura `DB_NAME` en el IDE o usa `set DB_NAME=colegio_test` en CMD y ejecuta `mvnw.cmd test`. Las pruebas requieren MySQL real y comprueban también las transacciones y los registros simultáneos de notas.
 
 ## Registro y edición de perfiles
 
@@ -79,6 +79,6 @@ mysqldump -h 127.0.0.1 -P 3306 -u colegio -p --default-character-set=utf8mb4 --s
 
 Ingresa la contraseña de conexión MySQL. `--result-file` guarda el archivo con la codificación de MySQL y permite usar el mismo comando en Windows y Linux.
 
-El archivo contiene estructura y datos. No exporta las cuentas internas de MySQL: la cuenta de conexión se prepara con `preparar-mysql.sql`, entregado por separado; las cuentas de la aplicación sí están incluidas en la tabla `usuario`.
+El archivo contiene estructura y datos. No exporta las cuentas internas de MySQL: la cuenta de conexión se prepara con el SQL completo de instalación entregado por separado; las cuentas de la aplicación sí están incluidas en la tabla `usuario`.
 
 Conserva el respaldo anterior y, tras comprobar el archivo nuevo, reemplaza `colegio.sql` para compartirlo con el equipo. El archivo está destinado a una base vacía y no incorpora instrucciones DROP TABLE. Cada computadora mantendrá su propia copia de los datos después de la importación.
