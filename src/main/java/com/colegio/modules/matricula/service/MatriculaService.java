@@ -31,6 +31,7 @@ public class MatriculaService {
     public MatriculaResponse crear(MatriculaRequest request) {
         Alumno alumno = buscarAlumnoActivo(request.idAlumno());
         Seccion seccion = buscarSeccionActiva(request.idSeccion());
+        exigirSinOtraSeccionEnElPeriodo(alumno, seccion);
         Optional<Matricula> existente = matriculaRepository
                 .findByAlumno_IdAlumnoAndSeccion_IdSeccion(alumno.getIdAlumno(), seccion.getIdSeccion());
 
@@ -70,6 +71,7 @@ public class MatriculaService {
     public MatriculaResponse actualizar(Integer idMatricula, MatriculaUpdateRequest request) {
         Matricula matricula = buscar(idMatricula);
         if (Boolean.TRUE.equals(request.estado()) && !Boolean.TRUE.equals(matricula.getEstado())) {
+            exigirSinOtraSeccionEnElPeriodo(matricula.getAlumno(), matricula.getSeccion());
             asegurarCupo(matricula.getSeccion());
         }
         matricula.setEstado(request.estado());
@@ -81,6 +83,15 @@ public class MatriculaService {
         Matricula matricula = buscar(idMatricula);
         matricula.setEstado(false);
         matriculaRepository.save(matricula);
+    }
+
+    private void exigirSinOtraSeccionEnElPeriodo(Alumno alumno, Seccion seccion) {
+        boolean ocupado = matriculaRepository.existsByAlumno_IdAlumnoAndSeccion_PeriodoAcademicoAndEstadoAndSeccion_IdSeccionNot(
+                alumno.getIdAlumno(), seccion.getPeriodoAcademico(), true, seccion.getIdSeccion());
+        if (ocupado) {
+            throw new ReglaNegocioException(HttpStatus.CONFLICT,
+                    "El alumno ya está matriculado en otra sección del periodo " + seccion.getPeriodoAcademico());
+        }
     }
 
     private void asegurarCupo(Seccion seccion) {

@@ -10,4 +10,10 @@ public interface SeccionRepository extends JpaRepository<Seccion, Integer> {
     Optional<Seccion> findByIdSeccion(Integer idSeccion);
 
     List<Seccion> findAllByOrderByIdSeccionAsc();
+
+    boolean existsByNombreSeccionIgnoreCaseAndNivelAndPeriodoAcademicoIgnoreCaseAndEstadoTrue(
+            String nombreSeccion, String nivel, String periodoAcademico);
+
+    boolean existsByNombreSeccionIgnoreCaseAndNivelAndPeriodoAcademicoIgnoreCaseAndEstadoTrueAndIdSeccionNot(
+            String nombreSeccion, String nivel, String periodoAcademico, Integer idSeccion);
 }

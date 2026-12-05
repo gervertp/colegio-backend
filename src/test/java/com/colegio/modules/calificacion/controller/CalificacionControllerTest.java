@@ -68,7 +68,7 @@ class CalificacionControllerTest {
                         .param("idCurso", String.valueOf(contexto.idCurso())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidad").value(3))
-                .andExpect(jsonPath("$.promedio").value(closeTo(13.80, 0.001)));
+                .andExpect(jsonPath("$.promedio").value(closeTo(17.20, 0.001)));
 
         mockMvc.perform(delete("/api/calificaciones/" + idNota))
                 .andExpect(status().isNoContent());
@@ -82,7 +82,7 @@ class CalificacionControllerTest {
                         .param("idCurso", String.valueOf(contexto.idCurso())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cantidad").value(2))
-                .andExpect(jsonPath("$.promedio").value(closeTo(12.25, 0.001)));
+                .andExpect(jsonPath("$.promedio").value(closeTo(13.00, 0.001)));
     }
 
     @Test
@@ -258,7 +258,7 @@ class CalificacionControllerTest {
         String respuesta = mockMvc.perform(post("/api/secciones")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"nombreSeccion": "A", "nivel": "SECUNDARIA", "periodoAcademico": "2026-I", "capacidadMaxima": 30}
+                                {"nombreSeccion": "A", "nivel": "SECUNDARIA", "periodoAcademico": "2026", "capacidadMaxima": 30}
                                 """))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
@@ -295,7 +295,7 @@ class CalificacionControllerTest {
         String alumno = mockMvc.perform(post("/api/alumnos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idUsuario": %d}
+                                {"idUsuario": %d, "dniApoderado": "12345678", "telefono": "999888777"}
                                 """.formatted(idUsuario)))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();

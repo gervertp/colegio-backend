@@ -39,7 +39,7 @@ class CursoControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.nombre").value("Matemática"))
                 .andExpect(jsonPath("$.nombreSeccion").value("A"))
-                .andExpect(jsonPath("$.periodoAcademico").value("2026-I"))
+                .andExpect(jsonPath("$.periodoAcademico").value("2026"))
                 .andExpect(jsonPath("$.estado").value(true))
                 .andExpect(jsonPath("$.fechaCreacion").exists())
                 .andReturn()
@@ -99,7 +99,7 @@ class CursoControllerTest {
                                 {
                                   "nombreSeccion": "A",
                                   "nivel": "SECUNDARIA",
-                                  "periodoAcademico": "2026-I",
+                                  "periodoAcademico": "2026",
                                   "capacidadMaxima": 30
                                 }
                                 """))

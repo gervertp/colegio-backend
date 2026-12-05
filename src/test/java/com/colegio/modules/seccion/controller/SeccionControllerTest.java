@@ -31,14 +31,14 @@ class SeccionControllerTest {
                                 {
                                   "nombreSeccion": "A",
                                   "nivel": "PRIMARIA",
-                                  "periodoAcademico": "2026-I",
+                                  "periodoAcademico": "2026",
                                   "capacidadMaxima": 30
                                 }
                                 """))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.nombreSeccion").value("A"))
                 .andExpect(jsonPath("$.nivel").value("PRIMARIA"))
-                .andExpect(jsonPath("$.periodoAcademico").value("2026-I"))
+                .andExpect(jsonPath("$.periodoAcademico").value("2026"))
                 .andExpect(jsonPath("$.capacidadMaxima").value(30))
                 .andExpect(jsonPath("$.estado").value(true))
                 .andReturn()
@@ -57,7 +57,7 @@ class SeccionControllerTest {
                                 {
                                   "nombreSeccion": "B",
                                   "nivel": "SECUNDARIA",
-                                  "periodoAcademico": "2026-I",
+                                  "periodoAcademico": "2026",
                                   "capacidadMaxima": 25,
                                   "estado": true
                                 }
@@ -83,7 +83,7 @@ class SeccionControllerTest {
                                 {
                                   "nombreSeccion": "A",
                                   "nivel": "PRIMARIA",
-                                  "periodoAcademico": "2026-I",
+                                  "periodoAcademico": "2026",
                                   "capacidadMaxima": 0
                                 }
                                 """))

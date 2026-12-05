@@ -24,4 +24,8 @@ public interface CursoRepository extends JpaRepository<Curso, Integer> {
 
     @EntityGraph(attributePaths = "seccion")
     List<Curso> findBySeccion_IdSeccionOrderByIdCursoAsc(Integer idSeccion);
+
+    boolean existsBySeccion_IdSeccionAndNombreIgnoreCaseAndEstadoTrue(Integer idSeccion, String nombre);
+
+    boolean existsBySeccion_IdSeccionAndNombreIgnoreCaseAndEstadoTrueAndIdCursoNot(Integer idSeccion, String nombre, Integer idCurso);
 }

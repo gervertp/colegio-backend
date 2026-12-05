@@ -12,11 +12,11 @@ public record UsuarioUpdateRequest(
         String dni,
 
         @NotBlank(message = "El nombre es obligatorio")
-        @Size(max = 100, message = "El nombre no puede superar 100 caracteres")
+        @Size(max = 100, message = "El nombre no puede superar 100 caracteres") @Pattern(regexp = "^[\\p{L} .'’-]+$", message = "El nombre solo admite letras")
         String nombre,
 
         @NotBlank(message = "El apellido es obligatorio")
-        @Size(max = 100, message = "El apellido no puede superar 100 caracteres")
+        @Size(max = 100, message = "El apellido no puede superar 100 caracteres") @Pattern(regexp = "^[\\p{L} .'’-]+$", message = "El apellido solo admite letras")
         String apellido,
 
         @NotBlank(message = "El correo es obligatorio")

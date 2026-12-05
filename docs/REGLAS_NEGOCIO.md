@@ -30,6 +30,7 @@ El DNI del apoderado, si se informa, debe tener ocho dígitos. La fecha de nacim
 ## Secciones y cursos
 
 - La sección tiene nombre, nivel, periodo académico, capacidad máxima y estado.
+- El periodo académico es un **año de cuatro dígitos** (por ejemplo `2026`). Las matrículas se controlan por ese año: un alumno solo puede tener una matrícula activa por año.
 - El nivel admite `PRIMARIA` o `SECUNDARIA`.
 - La capacidad máxima debe ser al menos uno.
 - Cada curso pertenece a una sección. Su creación o actualización exige una sección activa.
@@ -54,8 +55,9 @@ El DNI del apoderado, si se informa, debe tener ocho dígitos. La fecha de nacim
 ## Calificaciones
 
 - La calificación está entre **0 y 20**, incluidos ambos extremos, con hasta dos decimales.
-- La ponderación está entre 0 y 100, con hasta dos decimales.
+- La ponderación la fija el sistema según la posición de la calificación: la primera y la segunda valen **20 %** y la tercera **60 %**. El docente no la escribe; si el cliente la envía, se ignora. Entre las tres suman 100 %.
 - El nombre de la evaluación es obligatorio y admite hasta 100 caracteres. No tiene una restricción de unicidad.
+- Al eliminar una calificación, las restantes suben de posición y se reajustan sus ponderaciones (20, 20, 60 según el orden de registro).
 - Cada alumno puede tener como máximo tres notas por curso.
 - El registro exige un curso activo, un alumno activo, una matrícula activa en la sección del curso y un docente asignado.
 - El backend bloquea la fila del curso durante el registro para que solicitudes simultáneas no superen el máximo de tres notas.
@@ -64,15 +66,15 @@ El DNI del apoderado, si se informa, debe tener ocho dígitos. La fecha de nacim
 
 ### Promedio
 
-El promedio se calcula sobre las notas existentes:
+El promedio se calcula con las ponderaciones fijas de cada posición:
 
 ```text
 promedio = suma(calificación × ponderación) / suma(ponderaciones)
 ```
 
-El resultado se redondea a dos decimales con `HALF_UP`. Las ponderaciones no necesitan sumar 100. Si no hay notas, se devuelve cantidad cero y promedio `null`; si existen notas y sus ponderaciones suman cero, se rechaza el cálculo. La consulta exige una matrícula activa.
+El resultado se redondea a dos decimales con `HALF_UP`. En la interfaz, el **promedio final** solo se muestra cuando el alumno ya tiene las tres calificaciones; antes aparece como pendiente (por ejemplo, "Pendiente · 2 de 3"). Si no hay notas, se devuelve cantidad cero y promedio `null`. La consulta exige una matrícula activa.
 
-Ejemplo: notas 10, 16 y 20 con ponderaciones 50, 30 y 20 producen un promedio de **13.80**.
+Ejemplo: notas 10, 16 y 20 con ponderaciones 20, 20 y 60 producen un promedio de **17.20**.
 
 En la interfaz se muestra “Aprobado” desde 11 y “Desaprobado” para valores menores. Las notas sin registrar se muestran como “Sin nota”.
 

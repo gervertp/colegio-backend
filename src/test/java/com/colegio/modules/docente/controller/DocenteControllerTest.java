@@ -74,7 +74,7 @@ class DocenteControllerTest {
         mockMvc.perform(post("/api/docentes")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idUsuario": %d}
+                                {"idUsuario": %d, "especialidad": "Historia"}
                                 """.formatted(idAlumno)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("El usuario debe tener el rol DOCENTE"));
@@ -96,7 +96,7 @@ class DocenteControllerTest {
         mockMvc.perform(post("/api/docentes")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idUsuario": 999999}
+                                {"idUsuario": 999999, "especialidad": "Historia"}
                                 """))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("Usuario no encontrado"));

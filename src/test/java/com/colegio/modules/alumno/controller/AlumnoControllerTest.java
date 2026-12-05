@@ -82,6 +82,8 @@ class AlumnoControllerTest {
                         .content("""
                                 {
                                   "idUsuario": %d,
+                                  "dniApoderado": "12345678",
+                                  "telefono": "999888777",
                                   "fechaNacimiento": "2099-01-01"
                                 }
                                 """.formatted(idDocente)))
@@ -91,14 +93,14 @@ class AlumnoControllerTest {
         mockMvc.perform(post("/api/alumnos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idUsuario": %d}
+                                {"idUsuario": %d, "dniApoderado": "12345678", "telefono": "999888777"}
                                 """.formatted(idDocente)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("El usuario debe tener el rol ALUMNO"));
 
         int idAlumno = crearUsuario("ALUMNO", "70111224", "alumno.duplicado@colegio.test");
         String ficha = """
-                {"idUsuario": %d, "dniApoderado": "11112222"}
+                {"idUsuario": %d, "dniApoderado": "11112222", "telefono": "999888777"}
                 """.formatted(idAlumno);
         mockMvc.perform(post("/api/alumnos")
                         .contentType(MediaType.APPLICATION_JSON)

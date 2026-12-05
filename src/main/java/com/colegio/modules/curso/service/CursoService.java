@@ -39,6 +39,7 @@ public class CursoService {
 
     @Transactional
     public CursoResponse crear(CursoRequest request) {
+        exigirNombreLibre(request.idSeccion(), request.nombre(), null);
         Curso curso = new Curso();
         curso.setSeccion(buscarSeccionActiva(request.idSeccion()));
         curso.setNombre(request.nombre().trim());
@@ -64,6 +65,9 @@ public class CursoService {
     @Transactional
     public CursoResponse actualizar(Integer idCurso, CursoUpdateRequest request) {
         Curso curso = buscar(idCurso);
+        if (Boolean.TRUE.equals(request.estado())) {
+            exigirNombreLibre(request.idSeccion(), request.nombre(), idCurso);
+        }
         curso.setSeccion(buscarSeccionActiva(request.idSeccion()));
         curso.setNombre(request.nombre().trim());
         curso.setDescripcion(textoONulo(request.descripcion()));
@@ -118,6 +122,16 @@ public class CursoService {
         };
         if (!permitido) {
             throw new ReglaNegocioException(HttpStatus.FORBIDDEN, "No tienes permiso para esta operación");
+        }
+    }
+
+    private void exigirNombreLibre(Integer idSeccion, String nombre, Integer idActual) {
+        String n = nombre.trim();
+        boolean existe = idActual == null
+                ? cursoRepository.existsBySeccion_IdSeccionAndNombreIgnoreCaseAndEstadoTrue(idSeccion, n)
+                : cursoRepository.existsBySeccion_IdSeccionAndNombreIgnoreCaseAndEstadoTrueAndIdCursoNot(idSeccion, n, idActual);
+        if (existe) {
+            throw new ReglaNegocioException(HttpStatus.CONFLICT, "Ya existe el curso " + n + " en esa sección");
         }
     }
 

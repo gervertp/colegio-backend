@@ -16,7 +16,7 @@ public record SeccionUpdateRequest(
         String nivel,
 
         @NotBlank(message = "El periodo académico es obligatorio")
-        @Size(max = 20, message = "El periodo académico no puede superar 20 caracteres")
+        @Pattern(regexp = "\\d{4}", message = "El periodo académico debe ser un año de 4 dígitos, por ejemplo 2026")
         String periodoAcademico,
 
         @NotNull(message = "La capacidad máxima es obligatoria")

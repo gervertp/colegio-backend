@@ -32,6 +32,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class CalificacionService {
 
     private static final int MAXIMO_NOTAS = 3;
+    /** Peso fijo de cada calificación según su posición: la 1.ª y la 2.ª valen 20 % y la 3.ª, 60 %. */
+    private static final List<BigDecimal> PONDERACIONES = List.of(
+            new BigDecimal("20.00"), new BigDecimal("20.00"), new BigDecimal("60.00"));
 
     private final NotaRepository notaRepository;
     private final AlumnoRepository alumnoRepository;
@@ -58,7 +61,7 @@ public class CalificacionService {
         nota.setAlumno(alumno);
         nota.setNombreEvaluacion(request.nombreEvaluacion().trim());
         nota.setCalificacion(request.calificacion());
-        nota.setPonderacion(request.ponderacion());
+        nota.setPonderacion(PONDERACIONES.get((int) registradas));
         return aRespuesta(notaRepository.save(nota));
     }
 
@@ -112,7 +115,6 @@ public class CalificacionService {
         exigirDocenteAsignado(docente.getIdDocente(), nota.getCurso().getIdCurso());
         nota.setNombreEvaluacion(request.nombreEvaluacion().trim());
         nota.setCalificacion(request.calificacion());
-        nota.setPonderacion(request.ponderacion());
         return aRespuesta(notaRepository.save(nota));
     }
 
@@ -121,7 +123,20 @@ public class CalificacionService {
         Nota nota = buscar(idNota);
         Docente docente = docenteDeLaSesion();
         exigirDocenteAsignado(docente.getIdDocente(), nota.getCurso().getIdCurso());
+        Integer idAlumno = nota.getAlumno().getIdAlumno();
+        Integer idCurso = nota.getCurso().getIdCurso();
         notaRepository.delete(nota);
+        notaRepository.flush();
+        reasignarPonderaciones(idAlumno, idCurso);
+    }
+
+    /** Tras borrar una nota, las restantes suben de posición y toman el peso que les corresponde. */
+    private void reasignarPonderaciones(Integer idAlumno, Integer idCurso) {
+        List<Nota> restantes = notaRepository.findByAlumno_IdAlumnoAndCurso_IdCursoOrderByIdNotaAsc(idAlumno, idCurso);
+        for (int i = 0; i < restantes.size(); i++) {
+            restantes.get(i).setPonderacion(PONDERACIONES.get(i));
+        }
+        notaRepository.saveAll(restantes);
     }
 
     @Transactional(readOnly = true)

@@ -26,4 +26,7 @@ public interface MatriculaRepository extends JpaRepository<Matricula, Integer> {
 
     @EntityGraph(attributePaths = {"alumno", "alumno.usuario", "seccion"})
     List<Matricula> findBySeccion_IdSeccionAndEstado(Integer idSeccion, Boolean estado);
+
+    boolean existsByAlumno_IdAlumnoAndSeccion_PeriodoAcademicoAndEstadoAndSeccion_IdSeccionNot(
+            Integer idAlumno, String periodoAcademico, Boolean estado, Integer idSeccion);
 }

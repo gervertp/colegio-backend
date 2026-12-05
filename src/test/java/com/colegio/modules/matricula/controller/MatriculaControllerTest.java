@@ -104,7 +104,7 @@ class MatriculaControllerTest {
                                 {
                                   "nombreSeccion": "A",
                                   "nivel": "SECUNDARIA",
-                                  "periodoAcademico": "2026-I",
+                                  "periodoAcademico": "2026",
                                   "capacidadMaxima": %d
                                 }
                                 """.formatted(capacidad)))
@@ -137,7 +137,7 @@ class MatriculaControllerTest {
         String alumno = mockMvc.perform(post("/api/alumnos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idUsuario": %d}
+                                {"idUsuario": %d, "dniApoderado": "12345678", "telefono": "999888777"}
                                 """.formatted(idUsuario)))
                 .andExpect(status().isCreated())
                 .andReturn()

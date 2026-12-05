@@ -93,7 +93,7 @@ class AsignacionControllerTest {
                                 {
                                   "nombreSeccion": "A",
                                   "nivel": "SECUNDARIA",
-                                  "periodoAcademico": "2026-I",
+                                  "periodoAcademico": "2026",
                                   "capacidadMaxima": 30
                                 }
                                 """))

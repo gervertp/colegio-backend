@@ -1,5 +1,6 @@
 package com.colegio.modules.seccion.service;
 
+import com.colegio.modules.matricula.repository.MatriculaRepository;
 import com.colegio.modules.seccion.dto.SeccionRequest;
 import com.colegio.modules.seccion.dto.SeccionResponse;
 import com.colegio.modules.seccion.dto.SeccionUpdateRequest;
@@ -17,9 +18,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class SeccionService {
 
     private final SeccionRepository seccionRepository;
+    private final MatriculaRepository matriculaRepository;
 
     @Transactional
     public SeccionResponse crear(SeccionRequest request) {
+        exigirNombreLibre(request.nombreSeccion(), request.nivel(), request.periodoAcademico(), null);
         Seccion seccion = new Seccion();
         seccion.setNombreSeccion(request.nombreSeccion().trim());
         seccion.setNivel(request.nivel());
@@ -44,6 +47,14 @@ public class SeccionService {
     @Transactional
     public SeccionResponse actualizar(Integer idSeccion, SeccionUpdateRequest request) {
         Seccion seccion = buscar(idSeccion);
+        if (Boolean.TRUE.equals(request.estado())) {
+            exigirNombreLibre(request.nombreSeccion(), request.nivel(), request.periodoAcademico(), idSeccion);
+        }
+        long ocupados = matriculaRepository.countBySeccion_IdSeccionAndEstado(idSeccion, true);
+        if (request.capacidadMaxima() < ocupados) {
+            throw new ReglaNegocioException(HttpStatus.CONFLICT,
+                    "La capacidad no puede ser menor a los " + ocupados + " alumnos matriculados");
+        }
         seccion.setNombreSeccion(request.nombreSeccion().trim());
         seccion.setNivel(request.nivel());
         seccion.setPeriodoAcademico(request.periodoAcademico().trim());
@@ -57,6 +68,18 @@ public class SeccionService {
         Seccion seccion = buscar(idSeccion);
         seccion.setEstado(false);
         seccionRepository.save(seccion);
+    }
+
+    private void exigirNombreLibre(String nombre, String nivel, String periodo, Integer idActual) {
+        String n = nombre.trim();
+        String p = periodo.trim();
+        boolean existe = idActual == null
+                ? seccionRepository.existsByNombreSeccionIgnoreCaseAndNivelAndPeriodoAcademicoIgnoreCaseAndEstadoTrue(n, nivel, p)
+                : seccionRepository.existsByNombreSeccionIgnoreCaseAndNivelAndPeriodoAcademicoIgnoreCaseAndEstadoTrueAndIdSeccionNot(n, nivel, p, idActual);
+        if (existe) {
+            throw new ReglaNegocioException(HttpStatus.CONFLICT,
+                    "Ya existe la sección " + n + " en " + p + " (" + nivel.toLowerCase() + ")");
+        }
     }
 
     private Seccion buscar(Integer idSeccion) {

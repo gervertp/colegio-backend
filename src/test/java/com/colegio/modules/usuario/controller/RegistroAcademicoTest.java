@@ -46,7 +46,7 @@ class RegistroAcademicoTest {
         String ruta = "/api/" + tipo + "s";
         String email = "unificado." + tipo + "@colegio.test";
         String respuesta = mvc.perform(post(ruta + "/registro").contentType(MediaType.APPLICATION_JSON)
-                        .content(cuerpo(email, "Lucía", "\"clave1234\"", "{\"telefono\":\"999888777\"}")))
+                        .content(cuerpo(email, "Lucía", "\"clave1234\"", "{\"dniApoderado\":\"12345678\",\"especialidad\":\"Matemática\",\"telefono\":\"999888777\"}")))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.nombre").value("Lucía"))
                 .andExpect(jsonPath("$.telefono").value("999888777"))
@@ -61,7 +61,7 @@ class RegistroAcademicoTest {
         String campo = tipo.equals("alumno") ? "idAlumno" : "idDocente";
         String id = respuesta.replaceAll("(?s).*\"" + campo + "\"\\s*:\\s*(\\d+).*", "$1");
         mvc.perform(put(ruta + "/" + id + "/registro").contentType(MediaType.APPLICATION_JSON)
-                        .content(cuerpo(email, "Lucía María", "null", "{\"telefono\":\"911222333\"}")))
+                        .content(cuerpo(email, "Lucía María", "null", "{\"dniApoderado\":\"12345678\",\"especialidad\":\"Matemática\",\"telefono\":\"911222333\"}")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nombre").value("Lucía María"))
                 .andExpect(jsonPath("$.telefono").value("911222333"))
@@ -80,7 +80,7 @@ class RegistroAcademicoTest {
     void rechazaRegistroDuplicadoSinCrearOtraCuentaNiFicha(String tipo) throws Exception {
         String ruta = "/api/" + tipo + "s/registro";
         String email = "duplicado.unificado." + tipo + "@colegio.test";
-        String datos = cuerpo(email, "Lucía", "\"clave1234\"", "{}");
+        String datos = cuerpo(email, "Lucía", "\"clave1234\"", "{\"dniApoderado\":\"12345678\",\"especialidad\":\"Matemática\",\"telefono\":\"999888777\"}");
         mvc.perform(post(ruta).contentType(MediaType.APPLICATION_JSON).content(datos))
                 .andExpect(status().isCreated());
         long totalUsuarios = usuarios.count();
@@ -95,7 +95,7 @@ class RegistroAcademicoTest {
     @ValueSource(strings = {"alumno", "docente"})
     void validaCuentaYFichaAntesDeGuardar(String tipo) throws Exception {
         String email = "invalido." + tipo + "@colegio.test";
-        String ficha = tipo.equals("alumno") ? "{\"fechaNacimiento\":\"2099-01-01\"}" : "{\"telefono\":\"123456789012345678901\"}";
+        String ficha = tipo.equals("alumno") ? "{\"dniApoderado\":\"12345678\",\"especialidad\":\"Matemática\",\"telefono\":\"999888777\",\"fechaNacimiento\":\"2099-01-01\"}" : "{\"dniApoderado\":\"12345678\",\"especialidad\":\"Matemática\",\"telefono\":\"123456789012345678901\"}";
         mvc.perform(post("/api/" + tipo + "s/registro").contentType(MediaType.APPLICATION_JSON)
                         .content(cuerpo(email, "Lucía", "\"clave1234\"", ficha)))
                 .andExpect(status().isBadRequest());
@@ -115,7 +115,7 @@ class RegistroAcademicoTest {
         else doThrow(error).when(docentes).saveAndFlush(any());
         String email = "rollback." + tipo + "@colegio.test";
         mvc.perform(post("/api/" + tipo + "s/registro").contentType(MediaType.APPLICATION_JSON)
-                        .content(cuerpo(email, "Lucía", "\"clave1234\"", "{}")))
+                        .content(cuerpo(email, "Lucía", "\"clave1234\"", "{\"dniApoderado\":\"12345678\",\"especialidad\":\"Matemática\",\"telefono\":\"999888777\"}")))
                 .andExpect(status().isConflict());
         assertFalse(usuarios.existsByEmail(email));
     }

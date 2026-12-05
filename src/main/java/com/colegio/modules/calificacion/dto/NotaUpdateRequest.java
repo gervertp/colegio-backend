@@ -19,7 +19,7 @@ public record NotaUpdateRequest(
         @Digits(integer = 2, fraction = 2, message = "La calificación admite como máximo dos decimales")
         BigDecimal calificacion,
 
-        @NotNull(message = "La ponderación es obligatoria")
+        // La ponderación la fija el sistema según la posición de la calificación; si llega, se ignora.
         @DecimalMin(value = "0.00", message = "La ponderación debe estar entre 0 y 100")
         @DecimalMax(value = "100.00", message = "La ponderación debe estar entre 0 y 100")
         @Digits(integer = 3, fraction = 2, message = "La ponderación admite como máximo dos decimales")
