@@ -37,7 +37,7 @@ public class Alumno {
     @Column(name = "dni_apoderado", length = 8)
     private String dniApoderado;
 
-    @Column(name = "telefono", length = 20)
+    @Column(name = "telefono", length = 9)
     private String telefono;
 
     @Column(name = "fecha_nacimiento")
